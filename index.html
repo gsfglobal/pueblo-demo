@@ -67,39 +67,35 @@ header.nav.solid,header.nav.open{background:rgba(22,17,12,.95);backdrop-filter:b
   .nav.open ul{display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:var(--notte);padding:1.2rem 4vw 1.8rem;gap:1.2rem;font-size:1.25rem}
 }
 
-/* hero scroll (stile Borrachera) */
-.hero{position:relative;height:500svh;margin-top:-74px;background:#0b0806;color:#fff}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#2a1a0f 0%,#0b0806 70%)}
-.glow{position:absolute;left:50%;top:52%;width:min(90vw,900px);aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--gs,.8));border-radius:50%;background:radial-gradient(closest-side,rgba(234,163,59,.55),rgba(196,83,45,.25) 45%,rgba(11,8,6,0) 75%);opacity:var(--go,.6);pointer-events:none}
-.bolle{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.bolle i{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(255,220,150,.45);background:radial-gradient(circle at 30% 30%,rgba(255,240,200,.4),rgba(234,163,59,.06));animation:sali linear infinite}
-@keyframes sali{to{transform:translate(var(--dx),-110vh);opacity:0}}
-.burger-wrap{position:absolute;left:50%;top:50%;height:min(86svh,780px);width:calc(min(86svh,780px) * .79);transform:translate(calc(-50% + var(--bx,0px)),calc(-50% + var(--by,0px))) scale(var(--bs,1));z-index:2;will-change:transform}
-.hb{width:100%;height:100%;overflow:visible}
-.hb .ly{transition:opacity .5s}
-.hb.focus .ly{opacity:.38}
-.hb.focus .ly.on{opacity:1}
+/* hero scroll (stile Borrachera, fotogrammi del panino) */
+.hero{position:relative;height:620svh;margin-top:-74px;background:#020202;color:#fff}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#020202}
+.poster,.cv{position:absolute;inset:0;width:100%;height:100%}
+.poster{object-fit:cover;object-position:50% 46%}
+.hero.live .poster{opacity:0;transition:opacity .4s}
+.cv{opacity:0}.hero.live .cv{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,2,2,.6) 0%,rgba(2,2,2,0) 22%),linear-gradient(0deg,rgba(2,2,2,.75) 0%,rgba(2,2,2,0) 32%)}
 .big{font-family:"Big Shoulders Display",var(--cond);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
 .big span{display:block}
 .big .a{color:var(--ambra)}
-.intro{position:absolute;z-index:3;left:4vw;bottom:calc(10svh + 150px);max-width:46vw;opacity:var(--o,1);transform:translateY(calc((1 - var(--o,1)) * -24px));filter:blur(calc((1 - var(--o,1)) * 6px))}
+.intro{position:absolute;z-index:3;left:4vw;bottom:calc(10svh + 200px);max-width:30vw;text-shadow:0 4px 30px rgba(0,0,0,.6);opacity:var(--o,1);transform:translateY(calc((1 - var(--o,1)) * -24px));filter:blur(calc((1 - var(--o,1)) * 6px))}
 .intro .tag{font-family:var(--west);color:var(--ambra);font-size:1.15rem;margin-bottom:.6rem}
-.intro h1{font-size:clamp(4rem,8.6vw,9.5rem)}
-.intro-bottom{position:absolute;z-index:3;left:4vw;bottom:10svh;max-width:44vw;opacity:var(--o,1)}
+.intro h1{font-size:clamp(3.4rem,5.8vw,6.6rem)}
+.intro-bottom{position:absolute;z-index:3;left:4vw;bottom:10svh;max-width:30vw;opacity:var(--o,1)}
 .intro-bottom p{color:rgba(255,255,255,.75);max-width:44ch;margin-bottom:1.2rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem}
-.chap{position:absolute;z-index:3;top:50%;width:min(30vw,380px);transform:translateY(-50%);opacity:var(--o,0);visibility:hidden;pointer-events:none}
+.chap{position:absolute;z-index:3;left:0;top:0;width:min(30vw,380px);transform:translate3d(var(--x,0px),var(--y,0px),0) translateY(-50%);opacity:var(--o,0);visibility:hidden;pointer-events:none}
 .chap.on{visibility:visible}
-.chap.left{left:6vw;text-align:right}
-.chap.right{right:6vw}
+.chap h2,.chap p{text-shadow:0 2px 24px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
+.chap.left{text-align:right}
 .chap .ln{display:block;height:2px;width:64px;background:var(--ambra);margin-bottom:18px;transform-origin:left;transform:scaleX(var(--o,0))}
 .chap.left .ln{margin-left:auto;transform-origin:right}
-.chap h2{font-size:clamp(3rem,5vw,5.4rem);overflow:hidden;padding-top:.12em}
+.chap h2{font-size:clamp(2.8rem,4.4vw,4.8rem);overflow:hidden;padding-top:.12em}
 .chap h2 span{transform:translateY(calc((1 - var(--o,0)) * 100%))}
 .chap p{margin-top:12px;font-size:1.1rem;line-height:1.45;color:rgba(255,255,255,.75);filter:blur(calc((1 - var(--o,0)) * 6px))}
-.outro{position:absolute;z-index:3;left:4vw;right:4vw;bottom:9svh;text-align:center;opacity:var(--o,0);visibility:hidden}
+.outro{position:absolute;z-index:3;left:4vw;right:4vw;bottom:12svh;text-align:center;opacity:var(--o,0);visibility:hidden}
 .outro.on{visibility:visible}
-.outro h2{font-size:clamp(3.6rem,9vw,8.5rem)}
+.outro h2{font-size:clamp(3.6rem,10vw,9rem)}
 .outro h2 span{transform:translateY(calc((1 - var(--o,0)) * 40px))}
 .outro .kick{display:inline-block;margin-top:1rem;font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;color:var(--ambra);text-decoration:none;pointer-events:auto}
 .rail{position:absolute;z-index:3;right:20px;top:50%;height:26svh;width:2px;transform:translateY(-50%);background:rgba(255,255,255,.15)}
@@ -107,18 +103,18 @@ header.nav.solid,header.nav.open{background:rgba(22,17,12,.95);backdrop-filter:b
 .hint{position:absolute;z-index:3;left:50%;bottom:18px;width:1px;height:44px;background:rgba(255,255,255,.15);overflow:hidden;opacity:var(--o,1)}
 .hint::after{content:"";position:absolute;left:0;top:-44px;width:1px;height:44px;background:#fff;animation:hint 1.8s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes hint{to{transform:translateY(88px)}}
+@media (max-aspect-ratio:1/1){.poster{object-fit:contain;object-position:50% 44%;transform:scale(1.35)}}
 @media (max-width:760px){
- .hero{height:430svh}
- .burger-wrap{top:44%;width:min(96vw,calc(60svh * .79));height:calc(min(96vw,calc(60svh * .79)) / .79)}
+ .hero{height:540svh}
  .intro{top:94px;bottom:auto;left:5vw;right:5vw;max-width:none}
- .intro h1{font-size:clamp(3.4rem,16vw,4.6rem)}
+ .intro h1{font-size:clamp(3.2rem,15vw,4.4rem)}
  .intro .tag{font-size:1rem}
  .intro-bottom{left:5vw;right:5vw;bottom:84px;max-width:none}
  .intro-bottom p{font-size:.95rem;margin-bottom:.9rem}
  .intro-bottom .btn{padding:.75rem 1.1rem;font-size:.92rem}
- .chap,.chap.left,.chap.right{left:5vw;right:5vw;width:auto;top:auto;bottom:90px;transform:none;text-align:left}
+ .chap,.chap.left{width:auto;left:5vw;right:5vw;top:auto;bottom:90px;transform:none;text-align:left}
  .chap.left .ln{margin-left:0;transform-origin:left}
- .chap h2{font-size:clamp(2.8rem,13vw,3.8rem)}
+ .chap h2{font-size:clamp(2.6rem,12vw,3.6rem)}
  .chap p{font-size:1rem}
  .outro{bottom:96px}
  .rail,.hint{display:none}
@@ -302,52 +298,9 @@ footer a:hover{color:var(--ambra)}
 <main id="top">
 <section class="hero" id="hero" aria-label="Pueblo Pub &amp; Beer">
   <div class="stage">
-    <div class="glow" id="glow"></div>
-    <div class="bolle" id="bolle"></div>
-    <div class="burger-wrap" id="bwrap"><svg id="hamb" class="hb" viewBox="0 0 600 760" role="img" aria-label="Il burger del Pueblo">
-<defs>
- <radialGradient id="gBun" cx="38%" cy="22%" r="85%"><stop offset="0" stop-color="#f6bd66"/><stop offset=".45" stop-color="#d27b2b"/><stop offset=".85" stop-color="#94481a"/><stop offset="1" stop-color="#6d3311"/></radialGradient>
- <linearGradient id="gBunB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a3a"/><stop offset="1" stop-color="#8f4718"/></linearGradient>
- <linearGradient id="gCut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d7a2"/><stop offset="1" stop-color="#e2b273"/></linearGradient>
- <linearGradient id="gSeme" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e0"/><stop offset="1" stop-color="#e6cf9c"/></linearGradient>
- <linearGradient id="gLat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd14f"/><stop offset="1" stop-color="#4f8a23"/></linearGradient>
- <radialGradient id="gPom" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".6" stop-color="#e0392a"/><stop offset="1" stop-color="#a51f17"/></radialGradient>
- <linearGradient id="gCheddar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd25a"/><stop offset="1" stop-color="#f29a12"/></linearGradient>
- <linearGradient id="gPatty" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3d1e"/><stop offset=".5" stop-color="#4e2412"/><stop offset="1" stop-color="#301408"/></linearGradient>
- <radialGradient id="gOmbra" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
- <filter id="fOmbra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/></filter>
-</defs>
-<ellipse id="ombra" cx="300" cy="600" rx="230" ry="26" fill="url(#gOmbra)"/>
-<g filter="url(#fOmbra)">
- <g class="ly" data-l="bunB" data-o="150">
-  <path d="M112 520 Q112 508 124 508 L476 508 Q488 508 488 520 L482 556 Q479 574 460 576 L140 576 Q121 574 118 556 Z" fill="url(#gBunB)"/>
-  <path d="M112 520 Q112 508 124 508 L476 508 Q488 508 488 520 L488 526 L112 526 Z" fill="url(#gCut)"/>
- </g>
- <g class="ly" data-l="patty" data-o="72">
-  <rect x="100" y="448" width="400" height="66" rx="32" fill="url(#gPatty)"/>
-  <path d="M120 458 Q300 446 480 458" stroke="#9a5a33" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
-  <circle cx="238" cy="468" r="2.9" fill="#2a1207" opacity=".55"/><circle cx="150" cy="482" r="2.3" fill="#2a1207" opacity=".55"/><circle cx="145" cy="481" r="1.6" fill="#2a1207" opacity=".55"/><circle cx="277" cy="465" r="1.7" fill="#2a1207" opacity=".55"/><circle cx="274" cy="493" r="1.8" fill="#2a1207" opacity=".55"/><circle cx="203" cy="486" r="3.5" fill="#2a1207" opacity=".55"/><circle cx="327" cy="477" r="3.6" fill="#2a1207" opacity=".55"/><circle cx="141" cy="495" r="2.1" fill="#2a1207" opacity=".55"/><circle cx="175" cy="466" r="2.1" fill="#2a1207" opacity=".55"/><circle cx="411" cy="469" r="2.7" fill="#2a1207" opacity=".55"/><circle cx="349" cy="476" r="2.7" fill="#2a1207" opacity=".55"/><circle cx="147" cy="464" r="1.9" fill="#2a1207" opacity=".55"/><circle cx="363" cy="478" r="2.2" fill="#2a1207" opacity=".55"/><circle cx="330" cy="479" r="2.1" fill="#2a1207" opacity=".55"/><circle cx="403" cy="489" r="2.0" fill="#2a1207" opacity=".55"/><circle cx="326" cy="482" r="3.3" fill="#2a1207" opacity=".55"/><circle cx="380" cy="473" r="3.6" fill="#2a1207" opacity=".55"/><circle cx="166" cy="478" r="3.1" fill="#2a1207" opacity=".55"/><circle cx="178" cy="481" r="1.6" fill="#2a1207" opacity=".55"/><circle cx="359" cy="491" r="2.7" fill="#2a1207" opacity=".55"/><circle cx="431" cy="474" r="3.0" fill="#2a1207" opacity=".55"/><circle cx="333" cy="484" r="2.5" fill="#2a1207" opacity=".55"/><circle cx="419" cy="498" r="2.5" fill="#2a1207" opacity=".55"/><circle cx="357" cy="464" r="3.0" fill="#2a1207" opacity=".55"/><circle cx="351" cy="500" r="3.2" fill="#2a1207" opacity=".55"/><circle cx="225" cy="477" r="2.9" fill="#2a1207" opacity=".55"/><circle cx="138" cy="478" r="1.4" fill="#a0562c" opacity=".55"/><circle cx="170" cy="462" r="2.1" fill="#a0562c" opacity=".55"/><circle cx="174" cy="469" r="1.7" fill="#a0562c" opacity=".55"/><circle cx="426" cy="463" r="1.7" fill="#a0562c" opacity=".55"/><circle cx="317" cy="494" r="2.2" fill="#a0562c" opacity=".55"/><circle cx="424" cy="471" r="1.7" fill="#a0562c" opacity=".55"/><circle cx="252" cy="494" r="2.3" fill="#a0562c" opacity=".55"/><circle cx="181" cy="467" r="1.5" fill="#a0562c" opacity=".55"/><circle cx="209" cy="478" r="1.9" fill="#a0562c" opacity=".55"/><circle cx="219" cy="460" r="1.7" fill="#a0562c" opacity=".55"/><circle cx="256" cy="482" r="2.3" fill="#a0562c" opacity=".55"/><circle cx="365" cy="480" r="1.9" fill="#a0562c" opacity=".55"/><circle cx="360" cy="462" r="2.3" fill="#a0562c" opacity=".55"/><circle cx="395" cy="493" r="2.2" fill="#a0562c" opacity=".55"/>
- </g>
- <g class="ly" data-l="cheese" data-o="14">
-  <path d="M96 432 L504 432 L512 446 L88 446 Z" fill="url(#gCheddar)"/>
-  <path d="M139 444 Q140 470 150 475 Q160 470 161 444 Z" fill="url(#gCheddar)"/><path d="M185 444 Q186 484 196 489 Q206 484 207 444 Z" fill="url(#gCheddar)"/><path d="M227 444 Q228 462 238 467 Q248 462 249 444 Z" fill="url(#gCheddar)"/><path d="M271 444 Q272 490 282 495 Q292 490 293 444 Z" fill="url(#gCheddar)"/><path d="M319 444 Q320 466 330 471 Q340 466 341 444 Z" fill="url(#gCheddar)"/><path d="M361 444 Q362 482 372 487 Q382 482 383 444 Z" fill="url(#gCheddar)"/><path d="M407 444 Q408 472 418 477 Q428 472 429 444 Z" fill="url(#gCheddar)"/><path d="M445 444 Q446 464 456 469 Q466 464 467 444 Z" fill="url(#gCheddar)"/>
- </g>
- <g class="ly" data-l="tomato" data-o="-46">
-  <ellipse cx="190" cy="424" rx="78" ry="15" fill="url(#gPom)"/><ellipse cx="190" cy="422" rx="58" ry="9" fill="none" stroke="#ffb199" stroke-width="2" opacity=".6"/>
-  <ellipse cx="410" cy="424" rx="78" ry="15" fill="url(#gPom)"/><ellipse cx="410" cy="422" rx="58" ry="9" fill="none" stroke="#ffb199" stroke-width="2" opacity=".6"/>
-  <ellipse cx="300" cy="426" rx="80" ry="16" fill="url(#gPom)"/><ellipse cx="300" cy="424" rx="60" ry="10" fill="none" stroke="#ffb199" stroke-width="2" opacity=".6"/>
- </g>
- <g class="ly" data-l="lettuce" data-o="-104">
-  <path d="M94 398 L506 398 L506 410 Q491 426 477 410 Q462 417 447 410 Q432 426 418 410 Q403 417 388 410 Q374 426 359 410 Q344 417 329 410 Q315 426 300 410 Q285 417 271 410 Q256 426 241 410 Q226 417 212 410 Q197 426 182 410 Q168 417 153 410 Q138 426 123 410 Q109 417 94 410 Z" fill="url(#gLat)"/>
-  <path d="M110 402 Q300 394 490 402" stroke="#c9ec8a" stroke-width="2.5" fill="none" opacity=".7"/>
- </g>
- <g class="ly" data-l="bunT" data-o="-190">
-  <path d="M104 392 C104 300 190 256 300 256 C410 256 496 300 496 392 Q496 404 482 404 L118 404 Q104 404 104 392 Z" fill="url(#gBun)"/>
-  <path d="M150 300 C190 270 240 262 280 264" stroke="#ffe0a6" stroke-width="8" fill="none" opacity=".35" stroke-linecap="round"/>
-  <ellipse cx="215" cy="300" rx="7.5" ry="3.6" transform="rotate(-25 215 300)" fill="url(#gSeme)"/><ellipse cx="255" cy="282" rx="7.5" ry="3.6" transform="rotate(-10 255 282)" fill="url(#gSeme)"/><ellipse cx="300" cy="276" rx="7.5" ry="3.6" transform="rotate(5 300 276)" fill="url(#gSeme)"/><ellipse cx="345" cy="283" rx="7.5" ry="3.6" transform="rotate(18 345 283)" fill="url(#gSeme)"/><ellipse cx="388" cy="300" rx="7.5" ry="3.6" transform="rotate(30 388 300)" fill="url(#gSeme)"/><ellipse cx="190" cy="330" rx="7.5" ry="3.6" transform="rotate(-35 190 330)" fill="url(#gSeme)"/><ellipse cx="238" cy="314" rx="7.5" ry="3.6" transform="rotate(-15 238 314)" fill="url(#gSeme)"/><ellipse cx="282" cy="306" rx="7.5" ry="3.6" transform="rotate(0 282 306)" fill="url(#gSeme)"/><ellipse cx="326" cy="308" rx="7.5" ry="3.6" transform="rotate(10 326 308)" fill="url(#gSeme)"/><ellipse cx="370" cy="318" rx="7.5" ry="3.6" transform="rotate(22 370 318)" fill="url(#gSeme)"/><ellipse cx="412" cy="335" rx="7.5" ry="3.6" transform="rotate(35 412 335)" fill="url(#gSeme)"/><ellipse cx="262" cy="342" rx="7.5" ry="3.6" transform="rotate(-5 262 342)" fill="url(#gSeme)"/><ellipse cx="312" cy="340" rx="7.5" ry="3.6" transform="rotate(8 312 340)" fill="url(#gSeme)"/><ellipse cx="358" cy="350" rx="7.5" ry="3.6" transform="rotate(15 358 350)" fill="url(#gSeme)"/><ellipse cx="218" cy="355" rx="7.5" ry="3.6" transform="rotate(-20 218 355)" fill="url(#gSeme)"/><ellipse cx="410" cy="365" rx="7.5" ry="3.6" transform="rotate(28 410 365)" fill="url(#gSeme)"/>
- </g>
-</g>
-</svg></div>
+    <img class="poster" id="poster" src="img/burger/burger-001.webp" alt="Hamburger con bacon, cheddar, pomodoro e insalata su fondo nero" fetchpriority="high">
+    <canvas class="cv" id="cv" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
     <div class="intro" id="intro">
       <div class="tag">Pub &amp; Beer · Avellino centro</div>
       <h1 class="big"><span>Birra fresca.</span><span class="a">Carne vera.</span></h1>
@@ -359,11 +312,12 @@ footer a:hover{color:var(--ambra)}
         <a href="tel:+393207168799" class="btn btn-vetro">320 716 8799</a>
       </div>
     </div>
-    <div class="chap left" data-a=".2" data-b=".36" data-l="bunT"><span class="ln"></span><h2 class="big"><span>Il pane</span></h2><p>Morbido e tostato al momento. Lo vuoi senza glutine? Stesso gusto, nessun rischio.</p></div>
-    <div class="chap right" data-a=".36" data-b=".52" data-l="patty"><span class="ln"></span><h2 class="big"><span>Black Angus</span></h2><p>Carne di qualità, cotta come piace a te. E per chi osa: bisonte e cervo.</p></div>
-    <div class="chap left" data-a=".52" data-b=".66" data-l="cheese"><span class="ln"></span><h2 class="big"><span>Cheddar fuso</span></h2><p>Che cola sul bordo. Con le salse della casa: barbecue e brasiliana.</p></div>
-    <div class="chap right" data-a=".66" data-b=".8" data-l="lettuce,tomato"><span class="ln"></span><h2 class="big"><span>Fresco</span></h2><p>Lattuga croccante e pomodoro, ogni sera. Poi ci pensa una birra alla spina.</p></div>
-    <div class="outro" id="outro"><h2 class="big"><span>Ti aspettiamo</span><span class="a">stasera.</span></h2><a href="#menu" class="kick">Guarda il menu ↓</a></div>
+    <div class="chap right" data-a="1.7" data-b="3.4" data-y="0.12"><span class="ln"></span><h2 class="big"><span>Il pane</span></h2><p>Morbido e tostato al momento. Lo vuoi senza glutine? Stesso gusto, nessun rischio.</p></div>
+    <div class="chap left" data-a="3.3" data-b="4.6" data-y="0.36"><span class="ln"></span><h2 class="big"><span>Insalata e pomodoro</span></h2><p>Freschi ogni sera. Croccanti, colorati.</p></div>
+    <div class="chap right" data-a="4.5" data-b="5.7" data-y="0.6"><span class="ln"></span><h2 class="big"><span>Cheddar fuso</span></h2><p>Che cola sul bordo. Con le salse della casa: barbecue e brasiliana.</p></div>
+    <div class="chap left" data-a="5.6" data-b="6.5" data-y="0.52"><span class="ln"></span><h2 class="big"><span>Bacon</span></h2><p>Croccante e affumicato. Quello che fa la differenza.</p></div>
+    <div class="chap right" data-a="6.4" data-b="7.2" data-y="0.72"><span class="ln"></span><h2 class="big"><span>Black Angus</span></h2><p>Carne di qualità, succosa. E per chi osa: bisonte e cervo.</p></div>
+    <div class="outro" id="outro"><h2 class="big"><span>Il nostro menu</span></h2><a href="#menu" class="kick">Scorri ↓</a></div>
     <div class="rail"><span id="rail"></span></div>
     <div class="hint" id="hint"></div>
   </div>
@@ -597,46 +551,36 @@ addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:
 document.getElementById('burger').onclick=()=>nav.classList.toggle('open');
 document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
 
-// bolle hero
-const B=document.getElementById('bolle');
-for(let i=0;i<26;i++){const b=document.createElement('i');const s=4+Math.random()*14;
-b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--dx:${(Math.random()-.5)*80}px`;B.appendChild(b)}
 
-
-// hero scroll
+// hero scroll: fotogrammi del panino
 (function(){
- const hero=document.getElementById('hero'),stage=hero.querySelector('.stage'),bw=document.getElementById('bwrap'),svg=document.getElementById("hamb"),
-  layers=[...svg.querySelectorAll('.ly')],chaps=[...hero.querySelectorAll('.chap')],intro=document.getElementById('intro'),introB=document.getElementById('introB'),
-  outro=document.getElementById('outro'),rail=document.getElementById('rail'),hint=document.getElementById('hint'),glow=document.getElementById('glow');
+ const N=120,DUR=8,hero=document.getElementById('hero'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),
+  chaps=[...hero.querySelectorAll('.chap')],intros=[document.getElementById('intro'),document.getElementById('introB'),document.getElementById('hint')],
+  outro=document.getElementById('outro'),rail=document.getElementById('rail');
  const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
- const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- let bx=0,tick=false;
- function frame(){
+ const imgs=new Array(N);let loaded=0,cur=-1,tick=false,W=0,H=0,dpr=1;
+ function load(i){const im=new Image();im.decoding='async';im.onload=()=>{imgs[i]=im;loaded++;if(i===0)hero.classList.add('live');req(true)};im.src='img/burger/burger-'+String(i+1).padStart(3,'0')+'.webp'}
+ // prima un fotogramma ogni 8, poi il resto
+ for(let i=0;i<N;i+=8)load(i);setTimeout(()=>{for(let i=0;i<N;i++)if(i%8)load(i)},300);
+ function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cur=-1}
+ function near(i){for(let d=0;d<N;d++){if(imgs[i-d])return imgs[i-d];if(imgs[i+d])return imgs[i+d]}return null}
+ function draw(i){const im=near(i);if(!im)return;const iw=im.naturalWidth,ih=im.naturalHeight;
+  let sc,ox,oy;if(W/H>=1){sc=Math.max(W/iw,H/ih);ox=(W-iw*sc)/2;oy=(H-ih*sc)*.46}else{sc=Math.min(W/iw,H/ih)*1.35;ox=(W-iw*sc)/2;oy=(H-ih*sc)*.44}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#020202';ctx.fillRect(0,0,W,H);ctx.drawImage(im,ox,oy,iw*sc,ih*sc)}
+ function frame(force){
   tick=false;
-  const r=hero.getBoundingClientRect(),len=hero.offsetHeight-innerHeight,p=rm?0:Math.min(1,Math.max(0,-r.top/len));
-  const mob=innerWidth<=760;
-  const e=sm(.08,.22,p)*(1-sm(.8,.9,p));
-  layers.forEach(l=>l.setAttribute('transform','translate(0 '+(+l.dataset.o*e*(mob?.8:.86)).toFixed(1)+')'));
-  const io=1-sm(.03,.12,p);
-  intro.style.setProperty('--o',io);introB.style.setProperty('--o',io);hint.style.setProperty('--o',io);
-  introB.style.pointerEvents=io>.5?'auto':'none';
-  let target=mob?0:innerWidth*.2*io,act=null;
-  chaps.forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b,w=(b-a)*.25;const o=sm(a,a+w,p)*(1-sm(b-w,b,p));
+  const r=hero.getBoundingClientRect(),len=hero.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/len)),t=p*DUR,mob=innerWidth<=760||W/H<1;
+  const fi=Math.min(N-1,Math.round(p*(N-1)));if(fi!==cur||force===true){cur=fi;draw(fi)}
+  const io=1-sm(.15,.9,t);intros.forEach(e=>e.style.setProperty('--o',io));intros[1].style.pointerEvents=io>.5?'auto':'none';
+  chaps.forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b,w=Math.min(.45,(b-a)*.3);const o=sm(a,a+w,t)*(1-sm(b-w,b,t));
    c.style.setProperty('--o',o.toFixed(3));c.classList.toggle('on',o>.01);
-   if(o>.4){act=c;if(!mob)target=(c.classList.contains('left')?1:-1)*innerWidth*.16}});
-  const oo=sm(.86,.95,p);outro.style.setProperty('--o',oo);outro.classList.toggle('on',oo>.01);
-  svg.classList.toggle('focus',!!act);
-  const on=act?act.dataset.l.split(','):[];
-  layers.forEach(l=>l.classList.toggle('on',on.includes(l.dataset.l)));
-  bx+=(target-bx)*.12;
-  const bs=1+.06*e-(mob?.12*oo:.3*oo);
-  bw.style.setProperty('--bx',bx.toFixed(1)+'px');bw.style.setProperty('--bs',bs.toFixed(3));bw.style.setProperty('--by',(-oo*innerHeight*(mob?.12:.17)).toFixed(1)+'px');
-  glow.style.setProperty('--gs',(.8+.35*e).toFixed(3));glow.style.setProperty('--go',(.45+.4*e).toFixed(3));
+   if(!mob){const left=c.classList.contains('left');const cw=c.offsetWidth;
+    c.style.setProperty('--x',(left?Math.max(24,W*.5-W*.24-cw):Math.min(W-cw-40,W*.5+W*.24))+'px');c.style.setProperty('--y',(H*(.18+.64*+c.dataset.y))+'px')}});
+  const oo=sm(7.3,7.8,t);outro.style.setProperty('--o',oo);outro.classList.toggle('on',oo>.01);
   rail.style.setProperty('--p',p.toFixed(3));
-  if(Math.abs(target-bx)>.5)req();
  }
- function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
- addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+ function req(force){if(force===true){frame(true);return}if(!tick){tick=true;requestAnimationFrame(frame)}}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{size();req(true)});size();frame(true);
 })();
 
 // nastro
